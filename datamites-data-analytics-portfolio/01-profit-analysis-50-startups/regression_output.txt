@@ -1,0 +1,39 @@
+PRDA-01 REGRESSION OUTPUT (OLS, n = 50)
+========================================
+
+MODEL B - FINAL: Profit ~ R&D + Administration + Marketing
+----------------------------------------------------------
+Term                        Coef     Std err        t   p-value    95% CI low   95% CI high
+const                50,122.1930  6,572.3526     7.63    0.0000   36,892.7333   63,351.6527
+R&D Spend                 0.8057      0.0451    17.85    0.0000        0.7148        0.8966
+Administration           -0.0268      0.0510    -0.53    0.6018       -0.1295        0.0759
+Marketing Spend           0.0272      0.0165     1.66    0.1047       -0.0059        0.0603
+R-squared = 0.9507   Adj R-squared = 0.9475   F = 296.0 (p = 4.53e-30)   RMSE = 8,855
+
+Equation: Profit = 50,122.19 + 0.8057 x R&D Spend - 0.0268 x Administration + 0.0272 x Marketing Spend
+
+MODEL A - with State dummies (baseline = California)
+----------------------------------------------------
+Term                        Coef     Std err        t   p-value    95% CI low   95% CI high
+const                50,125.3438  6,884.8197     7.28    0.0000   36,249.9014   64,000.7863
+R&D Spend                 0.8060      0.0464    17.37    0.0000        0.7125        0.8996
+Administration           -0.0270      0.0522    -0.52    0.6077       -0.1323        0.0783
+Marketing Spend           0.0270      0.0171     1.57    0.1227       -0.0076        0.0615
+State_Florida           198.7888  3,371.0071     0.06    0.9532   -6,595.0297    6,992.6072
+State_New York          -41.8870  3,256.0391    -0.01    0.9898   -6,604.0027    6,520.2287
+R-squared = 0.9508   Adj R-squared = 0.9452   F = 169.9 (p = 1.34e-27)   RMSE = 8,855
+
+MODEL C - R&D only
+------------------
+Term                        Coef     Std err        t   p-value    95% CI low   95% CI high
+const                49,032.8991  2,537.8969    19.32    0.0000   43,930.1153   54,135.6830
+R&D Spend                 0.8543      0.0293    29.15    0.0000        0.7954        0.9132
+R-squared = 0.9465   Adj R-squared = 0.9454   F = 849.8 (p = 3.50e-32)   RMSE = 9,226
+
+5-fold cross-validated R2: with state 0.928 | final (B) 0.934 | R&D only 0.937 | R&D+Marketing 0.939
+VIF: R&D 2.47, Administration 1.18, Marketing 2.33
+
+PREDICTIONS (Model B)
+         R&D       Admin   Marketing    Pred. Profit    95% PI low   95% PI high
+   21,892.92   81,910.77  164,270.70       70,037.90        50,765        89,311
+   23,940.93   96,489.63  137,001.10       70,554.57        51,489        89,620

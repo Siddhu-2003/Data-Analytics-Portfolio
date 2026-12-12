@@ -1,0 +1,11 @@
+DATA NOTES - CDACL-002 Customer Segmentation
+
+How the data was obtained: the table shopping_trends in the database project_shopping_trends was exported to CSV and the row count was checked in MySQL Workbench (3,900 rows, the same as the brief).
+Never put the database login in any file you submit.
+
+What to know about this data (be ready to explain it in the video)
+  - 3,900 rows, 18 columns, no missing values, no duplicate rows or CustomerIDs.
+  - It behaves like randomly generated sample data: every item appears in every category (for example Shoes under Home Decor), and spend, rating and discount use hardly differ by age, season, location, category or payment method.
+    Only 1 of 20 statistical tests is significant at 5%, which is what chance alone gives. So the honest answer to most questions is "little difference", and the report says so.
+  - The clusters are a practical grouping (silhouette 0.16, shuffled data 0.16), not natural clusters.
+  - Do not change the findings to look more exciting. The report is stronger when it states exactly what the data shows and how sure we are.
